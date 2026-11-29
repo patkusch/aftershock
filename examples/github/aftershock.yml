@@ -1,0 +1,28 @@
+# Copy to .github/workflows/aftershock.yml in your own repo and change the
+# task file and agent command.
+name: aftershock
+on:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * *"  # nightly, for the slow two-fault sweep
+
+permissions:
+  contents: read
+
+jobs:
+  crash-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install git+https://github.com/patkusch/aftershock@v0.2.1
+      - name: crash test
+        run: |
+          extra=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then extra="--double"; fi
+          aftershock sweep tests/billing_task.json $extra --md aftershock.md -- python my_agent.py
+      - if: always()
+        run: cat aftershock.md >> "$GITHUB_STEP_SUMMARY"
