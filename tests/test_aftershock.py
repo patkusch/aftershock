@@ -335,3 +335,10 @@ ROOT = Path(__file__).resolve().parent.parent
 def test_example_tasks_load():
     t = Task.load(ROOT / "examples" / "two-customers.json")
     assert len(t.expect) == 6 and set(t.customers) == {"cus_42", "cus_77"}
+
+
+def test_cli_double_sweep(capsys):
+    code = main(["sweep", str(DEMO / "invoice.json"), "--double", "--faults", "error", "--", *agent("safe")])
+    assert code == 0
+    out = capsys.readouterr().out
+    assert "two-fault tests passed" in out and "No failure needs two faults" in out
