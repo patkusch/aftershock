@@ -181,6 +181,7 @@ Full results, one file per setup, are in [`readings/`](readings/).
 ## Limits
 
 - The services are fake. aftershock tests how your agent behaves, not how your real payment provider does.
+- Only three kinds of action: payments, emails and files. Other actions need new fake services.
 - At most two faults per run. A double sweep is slow: about 160 to 210 runs for a four-step task, instead of 16.
 - A fault is placed by call number, so an agent that makes different calls each run (common with language models) can be hit at different places from one run to the next.
 
