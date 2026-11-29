@@ -1,0 +1,33 @@
+# Three-minute demo
+
+A script for showing aftershock live, for example at a hack day.
+
+**1. The problem (30 seconds).** Agents crash and get restarted. If that
+happens halfway through a job, many agents redo work they already did. For a
+billing agent, that means charging the customer twice.
+
+**2. Run the demo (60 seconds).**
+
+```bash
+aftershock demo
+```
+
+Point at the three agents:
+
+- *Remembers nothing*: fails 7 of 16. It redoes everything after any crash.
+- *Saves progress*: still fails 4 of 16. The payment went through, but the agent was killed before it heard back, so it charges again.
+- *Saves progress and sends a fixed label with each action*: passes all 16.
+
+**3. A real model (60 seconds).** Show the readings table in the README.
+gemma3 4B and 12B both claimed they had charged the customer when the payment
+had failed. Both looked up past charges, saw the charge, and charged again.
+The bigger model did a little better but made the same mistakes.
+
+**4. The ask (30 seconds).** Run it on your own agent:
+
+```bash
+aftershock sweep my_task.json -- python my_agent.py
+```
+
+It exits with an error when anything happened twice, so it can block a
+release in CI.
