@@ -19,4 +19,6 @@ Each reading is one `aftershock sweep` on the demo invoice task. Each setup has 
 
 The 12B `careful` and `memory-careful` files were written by version 0.2.0, so their JSON lists `faults` instead of `fault`. The tests run were the same.
 
+How to repeat them: [docs/readings-method.md](../docs/readings-method.md).
+
 Run on a laptop (Apple M5, 16 GB) through Ollama, temperature 0, one sweep per setup.
