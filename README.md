@@ -1,6 +1,6 @@
 # aftershock
 
-[![ci](https://github.com/patkusch/aftershock/actions/workflows/ci.yml/badge.svg)](https://github.com/patkusch/aftershock/actions/workflows/ci.yml) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![deps](https://img.shields.io/badge/dependencies-none-brightgreen) ![licence](https://img.shields.io/badge/licence-MIT-lightgrey)
+[![ci](https://github.com/patkusch/aftershock/actions/workflows/ci.yml/badge.svg)](https://github.com/patkusch/aftershock/actions/workflows/ci.yml) ![python](https://img.shields.io/badge/python-3.10%2B-blue) ![deps](https://img.shields.io/badge/dependencies-none-brightgreen) ![licence](https://img.shields.io/badge/licence-MIT-lightgrey) [![release](https://img.shields.io/github/v/release/patkusch/aftershock)](https://github.com/patkusch/aftershock/releases)
 
 **Crash-test your agent. Find out if it charges the customer twice.**
 
