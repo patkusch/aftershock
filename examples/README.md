@@ -4,6 +4,7 @@
 |---|---|
 | `curl_agent.sh` | An agent in plain shell with curl. It sends idempotency keys and passes every crash test. |
 | `two-customers.json` | A harder task: two customers, six actions that should each happen once. |
+| `two_customers_agent.py` | A safe agent for that task. It passes all 32 crash tests. |
 
 Run the shell agent:
 
