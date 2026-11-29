@@ -1,4 +1,4 @@
-"""A real language-model agent, run through Ollama (default gemma3, the 4B).
+"""A real language-model agent, run through Ollama (default gemma3, which is the 4B model).
 
 The model picks one tool at a time as JSON. Two switches:
   AFTERSHOCK_MEMORY=1   save the conversation after each step, so a restart
