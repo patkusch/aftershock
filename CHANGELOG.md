@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 (2026-11-29)
+## [0.2.1](https://github.com/patkusch/aftershock/releases/tag/v0.2.1) (2026-11-29)
 
 - Two-customer example agent, checked in CI (32 of 32 crash tests).
 - Three-minute demo script.
@@ -8,7 +8,7 @@
 - Guides to idempotency keys and two-fault runs, and a glossary.
 - CI also runs the shell example and tests Python 3.14.
 
-## 0.2.0 (2026-11-25)
+## [0.2.0](https://github.com/patkusch/aftershock/releases/tag/v0.2.0) (2026-11-25)
 
 - `--double`: try every pair of faults in one run, and name failures that only show up when two things break.
 - `--fault` takes several faults, e.g. `crash-after@2,timeout@5`.
