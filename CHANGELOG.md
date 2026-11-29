@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (2026-11-29)
 
+- Two-customer example agent, checked in CI (32 of 32 crash tests).
+- Three-minute demo script.
 - gemma3 12B readings across the same four setups.
 - Guides to idempotency keys and two-fault runs, and a glossary.
 - CI also runs the shell example and tests Python 3.14.
