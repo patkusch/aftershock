@@ -30,3 +30,5 @@ jobs:
       - run: aftershock demo
       - name: shell example still passes every crash test
         run: aftershock sweep aftershock/demo/invoice.json -- sh examples/curl_agent.sh
+      - name: two-customer example passes every crash test
+        run: aftershock sweep examples/two-customers.json -- python examples/two_customers_agent.py
