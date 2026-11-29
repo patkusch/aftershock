@@ -28,6 +28,7 @@ classifiers = [
 Homepage = "https://github.com/patkusch/aftershock"
 Issues = "https://github.com/patkusch/aftershock/issues"
 Changelog = "https://github.com/patkusch/aftershock/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/patkusch/aftershock/tree/main/docs"
 
 [project.scripts]
 aftershock = "aftershock.cli:main"
