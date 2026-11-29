@@ -191,6 +191,7 @@ Full results, one file per setup, are in [`readings/`](readings/).
 - [Adding idempotency keys](docs/idempotency-keys.md)
 - [Two faults in one run](docs/double-faults.md)
 - [Words used here](docs/glossary.md)
+- [Three-minute demo script](docs/demo-script.md)
 - [Examples](examples/)
 - [Readings](readings/)
 - [Changelog](CHANGELOG.md)
