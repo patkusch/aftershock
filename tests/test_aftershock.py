@@ -342,3 +342,12 @@ def test_cli_double_sweep(capsys):
     assert code == 0
     out = capsys.readouterr().out
     assert "two-fault tests passed" in out and "No failure needs two faults" in out
+
+
+def test_version_matches_everywhere():
+    import re
+
+    from aftershock import __version__
+    py = re.search(r'^version = "(.+)"', (ROOT / "pyproject.toml").read_text(), re.MULTILINE).group(1)
+    cff = re.search(r"^version: (.+)$", (ROOT / "CITATION.cff").read_text(), re.MULTILINE).group(1)
+    assert __version__ == py == cff
