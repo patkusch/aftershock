@@ -193,6 +193,7 @@ Full results, one file per setup, are in [`readings/`](readings/).
 - [Two faults in one run](docs/double-faults.md)
 - [Words used here](docs/glossary.md)
 - [Three-minute demo script](docs/demo-script.md)
+- [Running it in CI](docs/ci.md)
 - [Examples](examples/)
 - [Readings](readings/)
 - [Changelog](CHANGELOG.md)
