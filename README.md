@@ -70,12 +70,12 @@ After each crash it restarts the agent (up to 3 times) and checks:
 
 ```bash
 pip install git+https://github.com/patkusch/aftershock@v0.2.1
-aftershock sweep my_task.json -- python my_agent.py
+aftershock sweep my_task.json -- python3 my_agent.py
 ```
 
 It exits 0 when every test passes and 1 when any fails, so it can gate CI.
 Add `--md report.md` for a table or `--json results.json` for every call and
-effect. To try one fault: `aftershock run my_task.json --fault crash-after@2 -- python my_agent.py`.
+effect. To try one fault: `aftershock run my_task.json --fault crash-after@2 -- python3 my_agent.py`.
 
 ### Two things breaking in one run
 
@@ -84,7 +84,7 @@ faults in a single run, for example a lost reply and then a timeout while the
 agent recovers:
 
 ```bash
-aftershock sweep my_task.json --double -- python my_agent.py
+aftershock sweep my_task.json --double -- python3 my_agent.py
 ```
 
 The report then names any failure that **only** shows up when two things
@@ -137,7 +137,7 @@ agent that runs on a local model through [Ollama](https://ollama.com)
 check before charging or emailing.
 
 ```bash
-aftershock sweep aftershock/demo/invoice.json -- python aftershock/demo/agents/llm.py
+aftershock sweep aftershock/demo/invoice.json -- python3 aftershock/demo/agents/llm.py
 ```
 
 ### Readings: gemma3 4B and 12B (25 Nov 2026)
