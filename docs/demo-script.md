@@ -2,6 +2,21 @@
 
 A script for showing aftershock live, for example at a hack day.
 
+## Before you start (do this at home, not on stage)
+
+```bash
+git clone https://github.com/patkusch/aftershock
+cd aftershock
+python3 -m venv .venv
+source .venv/bin/activate
+pip install .
+aftershock demo
+```
+
+The last line is your rehearsal. It needs no network, no model and no key, and takes a few seconds. Leave that terminal open, make the text large, and widen the window: the failure lines are long.
+
+## The demo
+
 **1. The problem (30 seconds).** Agents crash and get restarted. If that
 happens halfway through a job, many agents redo work they already did. For a
 billing agent, that means charging the customer twice.
