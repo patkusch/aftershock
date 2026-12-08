@@ -76,7 +76,7 @@ def main(argv=None) -> int:
         return 0
 
     if not cmd:
-        p.error("give the agent command after --, e.g. -- python my_agent.py")
+        p.error("give the agent command after --, e.g. -- python3 my_agent.py")
     try:
         task = Task.load(a.task)
     except (OSError, ValueError, KeyError) as e:
