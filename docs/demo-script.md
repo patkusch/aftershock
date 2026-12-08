@@ -33,10 +33,12 @@ Point at the three agents. The screen shows how many crash tests each one **pass
 - `resumes` saves its progress: **12 of 16**. The payment went through, but the agent was killed before it heard back, so it charges again.
 - `safe` saves progress and sends a fixed label with each action: **16 of 16**.
 
-**3. A real model (60 seconds).** Show the readings table in the README.
-gemma3 4B and 12B both claimed they had charged the customer when the payment
-had failed. Both looked up past charges, saw the charge, and charged again.
-The bigger model did a little better but made the same mistakes.
+**3. A real model (60 seconds).** Show the readings table in the README (nothing
+to run; the results were recorded earlier). Point at the **Both** row: even
+with memory and told to check first, the 4B model passed 20 of 24 and the 12B
+passed 21 of 24. Both sizes claimed they had charged the customer when the
+payment had failed. Both looked up past charges, saw the charge, and charged
+again. The bigger model did a little better but made the same mistakes.
 
 **4. The ask (30 seconds).** Run it on your own agent:
 
