@@ -40,11 +40,20 @@ passed 21 of 24. Both sizes claimed they had charged the customer when the
 payment had failed. Both looked up past charges, saw the charge, and charged
 again. The bigger model did a little better but made the same mistakes.
 
-**4. The ask (30 seconds).** Run it on your own agent:
+**4. The ask (30 seconds).** Show it testing one agent from outside, which is
+how people use it on their own:
 
 ```bash
-aftershock sweep my_task.json -- python my_agent.py
+aftershock sweep aftershock/demo/invoice.json -- python3 aftershock/demo/agents/naive.py
 ```
 
-It exits with an error when anything happened twice, so it can block a
-release in CI.
+It prints one line per crash test and ends with `9 of 16 crash tests passed.`
+Then say: swap in your task file and your agent. It exits with an error when
+anything happened twice, so it can block a release in CI.
+
+For your own agent the command has this shape (do not run it on stage, the two
+files are yours to write, see [Writing a task file](writing-a-task.md)):
+
+```bash
+aftershock sweep my_task.json -- python3 my_agent.py
+```
