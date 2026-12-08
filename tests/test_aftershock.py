@@ -378,3 +378,13 @@ def test_an_agent_that_fails_without_any_fault_shows_what_it_printed(tmp_path):
 def test_a_passing_agent_shows_no_printed_output():
     text = summary(sweep(TASK, agent("safe"), timeout=30))
     assert "The last thing your agent printed:" not in text
+
+
+def test_an_agent_that_makes_no_calls_is_told_no_crash_tests_ran(tmp_path):
+    idle = tmp_path / "idle.py"
+    idle.write_text("print('nothing to do')\n")
+    results = sweep(TASK, [sys.executable, str(idle)], timeout=30)
+    text = summary(results)
+    assert "No crash tests ran" in text
+    assert "0 of 0" not in text
+    assert not results[0].passed

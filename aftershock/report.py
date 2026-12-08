@@ -64,7 +64,10 @@ def summary(results) -> str:
     tools = [c["tool"] for c in base.world.calls]
     out.append(f"Clean run made {len(tools)} tool calls: {', '.join(tools) or 'none'}.")
     failed = [r for r in singles if not r.passed]
-    out.append(f"{len(singles) - len(failed)} of {len(singles)} crash tests passed.")
+    if singles:
+        out.append(f"{len(singles) - len(failed)} of {len(singles)} crash tests passed.")
+    else:
+        out.append("No crash tests ran, because the agent made no tool calls that could be broken.")
     if doubles:
         dfailed = [r for r in doubles if not r.passed]
         out.append(f"{len(doubles) - len(dfailed)} of {len(doubles)} two-fault tests passed.")
