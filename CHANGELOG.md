@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- A command that cannot be started (for example `python` on a Mac that only has `python3`) is now a plain message, not a traceback.
+- When the agent fails without any fault, the report shows the last lines it printed.
+- When the agent made no calls, the report says no crash tests ran, instead of "0 of 0 passed".
+- Demo script: set-up steps, numbers said the way the screen shows them, a last step that runs, and what to do if something goes wrong.
+
 ## [0.2.1](https://github.com/patkusch/aftershock/releases/tag/v0.2.1) (2026-11-29)
 
 - Two-customer example agent, checked in CI (32 of 32 crash tests).
