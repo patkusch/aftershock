@@ -70,6 +70,10 @@ class RunResult:
         }
 
 
+class AgentStartError(Exception):
+    """The agent command could not be started at all, so there is nothing to test."""
+
+
 def run(task: Task, cmd: list[str], faults=None, *,
         max_restarts: int = 3, timeout: float = 120.0, env: dict | None = None) -> RunResult:
     if faults is None:
@@ -92,8 +96,11 @@ def run(task: Task, cmd: list[str], faults=None, *,
     try:
         for i in range(1, max_restarts + 2):
             world.attempt = i
-            p = subprocess.Popen(cmd, env=child_env, stdout=subprocess.PIPE,
-                                 stderr=subprocess.STDOUT, text=True)
+            try:
+                p = subprocess.Popen(cmd, env=child_env, stdout=subprocess.PIPE,
+                                     stderr=subprocess.STDOUT, text=True)
+            except OSError as e:
+                raise AgentStartError(f"{cmd[0]}: {e.strerror or e}") from e
             world.proc = p
             try:
                 out, _ = p.communicate(timeout=timeout)

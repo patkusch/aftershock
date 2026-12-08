@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .report import line, markdown, summary
-from .runner import Task, run, sweep
+from .runner import AgentStartError, Task, run, sweep
 from .world import FAULT_KINDS, Fault
 
 DEMO = Path(__file__).parent / "demo"
@@ -83,6 +83,15 @@ def main(argv=None) -> int:
         print(f"could not read task {a.task}: {e}", file=sys.stderr)
         return 2
     kw = {"max_restarts": a.restarts, "timeout": a.timeout}
+    try:
+        return _run_or_sweep(a, task, cmd, kw)
+    except AgentStartError as e:
+        print(f"could not start your agent: {e}", file=sys.stderr)
+        print("Check the command after -- (on macOS it is usually python3, not python).", file=sys.stderr)
+        return 2
+
+
+def _run_or_sweep(a, task, cmd, kw) -> int:
 
     if a.command == "run":
         try:

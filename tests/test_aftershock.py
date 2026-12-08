@@ -351,3 +351,15 @@ def test_version_matches_everywhere():
     py = re.search(r'^version = "(.+)"', (ROOT / "pyproject.toml").read_text(), re.MULTILINE).group(1)
     cff = re.search(r"^version: (.+)$", (ROOT / "CITATION.cff").read_text(), re.MULTILINE).group(1)
     assert __version__ == py == cff
+
+
+# -- an agent that cannot start ---------------------------------------------
+
+@pytest.mark.parametrize("command", ["run", "sweep"])
+def test_a_command_that_cannot_be_started_is_a_plain_message_not_a_traceback(command, capsys):
+    code = main([command, str(DEMO / "invoice.json"), "--", "no-such-program-xyz", "agent.py"])
+    err = capsys.readouterr().err
+    assert code == 2
+    assert "could not start your agent: no-such-program-xyz" in err
+    assert "python3" in err
+    assert "Traceback" not in err
