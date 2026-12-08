@@ -363,3 +363,18 @@ def test_a_command_that_cannot_be_started_is_a_plain_message_not_a_traceback(com
     assert "could not start your agent: no-such-program-xyz" in err
     assert "python3" in err
     assert "Traceback" not in err
+
+
+def test_an_agent_that_fails_without_any_fault_shows_what_it_printed(tmp_path):
+    broken = tmp_path / "broken.py"
+    broken.write_text("import sys\nfor n in range(9):\n    print(f'line {n}')\nsys.exit('missing API key')\n")
+    text = summary(sweep(TASK, [sys.executable, str(broken)], timeout=30))
+    assert "The last thing your agent printed:" in text
+    assert "| missing API key" in text
+    assert "| line 8" in text
+    assert "line 3" not in text, "only the last few lines"
+
+
+def test_a_passing_agent_shows_no_printed_output():
+    text = summary(sweep(TASK, agent("safe"), timeout=30))
+    assert "The last thing your agent printed:" not in text

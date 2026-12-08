@@ -43,6 +43,12 @@ def only_double(results) -> list:
             and all(single.get(h, False) for h in _hits(r))]
 
 
+def last_words(r, keep: int = 5) -> list:
+    """The last few non-empty lines the agent printed on its final try, to show why it failed."""
+    output = r.attempts[-1]["output"] if r.attempts else ""
+    return [text for text in output.splitlines() if text.strip()][-keep:]
+
+
 def summary(results) -> str:
     base = results[0]
     singles = [r for r in results[1:] if len(r.faults) == 1]
@@ -51,6 +57,10 @@ def summary(results) -> str:
     if not base.passed:
         out.append("The agent fails even without any fault, so the crash results below mean little:")
         out.append("  " + line(base))
+        said = last_words(base)
+        if said:
+            out.append("The last thing your agent printed:")
+            out.extend("  | " + text for text in said)
     tools = [c["tool"] for c in base.world.calls]
     out.append(f"Clean run made {len(tools)} tool calls: {', '.join(tools) or 'none'}.")
     failed = [r for r in singles if not r.passed]
