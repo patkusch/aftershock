@@ -57,3 +57,12 @@ files are yours to write, see [Writing a task file](writing-a-task.md)):
 ```bash
 aftershock sweep my_task.json -- python3 my_agent.py
 ```
+
+## If something goes wrong
+
+| What you see | What to do |
+|---|---|
+| `aftershock: command not found` | The terminal is new. Run `source .venv/bin/activate` inside the project folder. |
+| `could not read task ...` | You are not in the project folder. `cd aftershock`. |
+| `could not start your agent: python` | Type `python3`. |
+| Anything else | Show the README: the top of the page has the demo output, so you can keep talking. |
