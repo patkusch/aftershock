@@ -27,11 +27,11 @@ billing agent, that means charging the customer twice.
 aftershock demo
 ```
 
-Point at the three agents:
+Point at the three agents. The screen shows how many crash tests each one **passed**, so say it that way:
 
-- *Remembers nothing*: fails 7 of 16. It redoes everything after any crash.
-- *Saves progress*: still fails 4 of 16. The payment went through, but the agent was killed before it heard back, so it charges again.
-- *Saves progress and sends a fixed label with each action*: passes all 16.
+- `naive` remembers nothing: **9 of 16**. It redoes everything after any crash.
+- `resumes` saves its progress: **12 of 16**. The payment went through, but the agent was killed before it heard back, so it charges again.
+- `safe` saves progress and sends a fixed label with each action: **16 of 16**.
 
 **3. A real model (60 seconds).** Show the readings table in the README.
 gemma3 4B and 12B both claimed they had charged the customer when the payment
