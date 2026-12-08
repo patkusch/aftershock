@@ -13,7 +13,7 @@ for mode in plain memory careful memory+careful; do
   AFTERSHOCK_MODEL=gemma3:12b AFTERSHOCK_MEMORY=$m AFTERSHOCK_CAREFUL=$c \
     aftershock sweep aftershock/demo/invoice.json --timeout 300 \
     --json readings/gemma3-12b-${mode/+/-}.json \
-    -- python aftershock/demo/agents/llm.py
+    -- python3 aftershock/demo/agents/llm.py
 done
 ```
 

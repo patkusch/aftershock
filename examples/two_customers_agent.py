@@ -1,6 +1,6 @@
 """Bills every customer in a list, safely: saved progress plus idempotency keys.
 
-Run: aftershock sweep examples/two-customers.json -- python examples/two_customers_agent.py
+Run: aftershock sweep examples/two-customers.json -- python3 examples/two_customers_agent.py
 """
 
 import sys
