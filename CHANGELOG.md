@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Demo script: the "9 of 16 crash tests passed" line comes in the middle of the sweep output, with the failures grouped after it, so the script now says to scroll up to it.
+
 ## [0.2.2](https://github.com/patkusch/aftershock/releases/tag/v0.2.2) (2026-12-10)
 
 - A command that cannot be started (for example `python` on a Mac that only has `python3`) is now a plain message, not a traceback.
