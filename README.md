@@ -197,6 +197,8 @@ Full results, one file per setup, are in [`readings/`](readings/).
 - [Examples](examples/)
 - [Readings](readings/)
 - [Changelog](CHANGELOG.md)
+- [How to contribute](CONTRIBUTING.md)
+- [Reporting a security problem](SECURITY.md)
 
 ## Licence
 
