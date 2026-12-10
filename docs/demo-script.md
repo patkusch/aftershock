@@ -47,8 +47,9 @@ how people use it on their own:
 aftershock sweep aftershock/demo/invoice.json -- python3 aftershock/demo/agents/naive.py
 ```
 
-It prints one line per crash test and ends with `9 of 16 crash tests passed.`
-Then say: swap in your task file and your agent. It exits with an error when
+It prints one line per crash test, then `9 of 16 crash tests passed.`, then the
+failures grouped by what went wrong. Scroll up to the summary line if it has
+scrolled off. Then say: swap in your task file and your agent. It exits with an error when
 anything happened twice, so it can block a release in CI.
 
 For your own agent the command has this shape (do not run it on stage, the two
