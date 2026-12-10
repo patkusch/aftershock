@@ -6,7 +6,7 @@ the agent never finished. So it can stop a change from merging.
 Add a step after your own tests:
 
 ```yaml
-- run: pip install git+https://github.com/patkusch/aftershock@v0.2.1
+- run: pip install git+https://github.com/patkusch/aftershock@v0.2.2
 - run: aftershock sweep tests/billing_task.json --md aftershock.md -- python my_agent.py
 - if: always()
   run: cat aftershock.md >> "$GITHUB_STEP_SUMMARY"

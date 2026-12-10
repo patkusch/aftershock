@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.2.2](https://github.com/patkusch/aftershock/releases/tag/v0.2.2) (2026-12-10)
 
 - A command that cannot be started (for example `python` on a Mac that only has `python3`) is now a plain message, not a traceback.
 - When the agent fails without any fault, the report shows the last lines it printed.
