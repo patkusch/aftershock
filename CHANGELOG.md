@@ -4,6 +4,7 @@
 
 - Demo script: the "9 of 16 crash tests passed" line comes in the middle of the sweep output, with the failures grouped after it, so the script now says to scroll up to it.
 - `--restarts -1` ran the agent no times and then reported that it never finished. It is now refused.
+- `--timeout 0` killed the agent the moment it started, every time, so every test failed. A timeout of zero or less is now refused.
 
 ## [0.2.2](https://github.com/patkusch/aftershock/releases/tag/v0.2.2) (2026-12-10)
 

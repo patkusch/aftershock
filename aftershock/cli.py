@@ -63,6 +63,8 @@ def main(argv=None) -> int:
     a = p.parse_args(own)
     if getattr(a, "restarts", 0) < 0:
         p.error("--restarts must be 0 or more")
+    if getattr(a, "timeout", 1) <= 0:
+        p.error("--timeout must be more than 0 seconds")
 
     if a.command == "demo":
         task = Task.load(DEMO / "invoice.json")

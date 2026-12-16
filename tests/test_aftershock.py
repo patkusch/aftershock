@@ -400,3 +400,9 @@ def _code(argv):
 def test_negative_restarts_is_refused_before_the_agent_runs(capsys):
     assert _code(["run", str(DEMO / "invoice.json"), "--restarts", "-1", "--", *agent("safe")]) == 2
     assert "--restarts must be 0 or more" in capsys.readouterr().err
+
+
+def test_a_timeout_of_zero_or_less_is_refused(capsys):
+    for secs in ("0", "-3"):
+        assert _code(["run", str(DEMO / "invoice.json"), "--timeout", secs, "--", *agent("safe")]) == 2
+        assert "--timeout must be more than 0 seconds" in capsys.readouterr().err
