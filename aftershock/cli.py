@@ -29,6 +29,9 @@ def _split(argv):
 
 def _kinds(text):
     kinds = [k.strip() for k in text.split(",") if k.strip()]
+    if not kinds:
+        print(f"--faults needs at least one fault kind. Pick from {', '.join(FAULT_KINDS)}", file=sys.stderr)
+        raise SystemExit(2)
     bad = [k for k in kinds if k not in FAULT_KINDS]
     if bad:
         raise SystemExit(f"unknown fault kind(s): {', '.join(bad)}. Pick from {', '.join(FAULT_KINDS)}")

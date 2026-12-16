@@ -406,3 +406,9 @@ def test_a_timeout_of_zero_or_less_is_refused(capsys):
     for secs in ("0", "-3"):
         assert _code(["run", str(DEMO / "invoice.json"), "--timeout", secs, "--", *agent("safe")]) == 2
         assert "--timeout must be more than 0 seconds" in capsys.readouterr().err
+
+
+def test_an_empty_faults_list_is_refused_instead_of_running_no_crash_tests(capsys):
+    for text in ("", " , "):
+        assert _code(["sweep", str(DEMO / "invoice.json"), "--faults", text, "--", *agent("safe")]) == 2
+        assert "--faults needs at least one fault kind" in capsys.readouterr().err
