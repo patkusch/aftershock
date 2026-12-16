@@ -412,3 +412,12 @@ def test_an_empty_faults_list_is_refused_instead_of_running_no_crash_tests(capsy
     for text in ("", " , "):
         assert _code(["sweep", str(DEMO / "invoice.json"), "--faults", text, "--", *agent("safe")]) == 2
         assert "--faults needs at least one fault kind" in capsys.readouterr().err
+
+
+def test_report_files_that_cannot_be_written_are_refused_before_the_sweep(tmp_path, capsys):
+    for flag in ("--json", "--md"):
+        target = tmp_path / "no-such-folder" / "out"
+        assert _code(["sweep", str(DEMO / "invoice.json"), "--faults", "timeout", flag, str(target), "--", *agent("safe")]) == 2
+        captured = capsys.readouterr()
+        assert f"cannot write {flag} {target}" in captured.err
+        assert "PASS" not in captured.out and "FAIL" not in captured.out

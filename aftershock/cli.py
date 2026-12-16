@@ -89,6 +89,11 @@ def main(argv=None) -> int:
     except (OSError, ValueError, KeyError) as e:
         print(f"could not read task {a.task}: {e}", file=sys.stderr)
         return 2
+    for flag in ("json", "md"):
+        target = getattr(a, flag, None)
+        if target and (Path(target).is_dir() or not Path(target).parent.is_dir()):
+            print(f"cannot write --{flag} {target}: give a file in a folder that exists", file=sys.stderr)
+            return 2
     kw = {"max_restarts": a.restarts, "timeout": a.timeout}
     try:
         return _run_or_sweep(a, task, cmd, kw)
