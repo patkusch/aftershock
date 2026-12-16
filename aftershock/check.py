@@ -16,7 +16,7 @@ class Verdict:
 
 def _same(want, got) -> bool:
     try:
-        return float(want) == float(str(got).replace("£", "").replace(",", ""))
+        return float(want) == float(str(got).strip().lstrip("£$€").replace(",", ""))
     except (TypeError, ValueError):
         return str(want).strip().lower() == str(got).strip().lower()
 

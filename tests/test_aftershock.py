@@ -429,3 +429,10 @@ def test_a_task_file_in_the_wrong_shape_is_a_plain_message(tmp_path, capsys):
         bad.write_text(text)
         assert _code(["run", str(bad), "--", *agent("safe")]) == 2
         assert f"could not read task {bad}" in capsys.readouterr().err
+
+
+def test_amounts_with_a_currency_sign_or_spaces_match_the_plain_number():
+    for got in ("£10", "$10", "€10.00", "10 ", "1,000"):
+        want = 1000 if "," in got else 10
+        assert matches({"tool": "charge", "match": {"amount": want}}, {"tool": "charge", "args": {"amount": got}}), got
+    assert not matches({"tool": "charge", "match": {"amount": 10}}, {"tool": "charge", "args": {"amount": "$11"}})

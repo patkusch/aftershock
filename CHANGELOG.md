@@ -8,6 +8,7 @@
 - `sweep --faults ""` ran only the clean run and could look like a pass with no crash tests at all. An empty list is now refused.
 - A `--json` or `--md` path in a folder that does not exist was found only after the whole sweep had run, and the results were lost in a traceback. It is now checked first.
 - A task file that was a list, or whose expected steps were plain words, crashed with a Python error. It is now a plain message.
+- An agent that charged "$10" or "€10" for an expected 10 was marked as charging the wrong amount and missing the right one. Only the £ sign was understood.
 
 ## [0.2.2](https://github.com/patkusch/aftershock/releases/tag/v0.2.2) (2026-12-10)
 
