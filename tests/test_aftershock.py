@@ -388,3 +388,15 @@ def test_an_agent_that_makes_no_calls_is_told_no_crash_tests_ran(tmp_path):
     assert "No crash tests ran" in text
     assert "0 of 0" not in text
     assert not results[0].passed
+
+
+def _code(argv):
+    try:
+        return main(argv)
+    except SystemExit as e:
+        return e.code
+
+
+def test_negative_restarts_is_refused_before_the_agent_runs(capsys):
+    assert _code(["run", str(DEMO / "invoice.json"), "--restarts", "-1", "--", *agent("safe")]) == 2
+    assert "--restarts must be 0 or more" in capsys.readouterr().err

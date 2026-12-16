@@ -61,6 +61,8 @@ def main(argv=None) -> int:
         sp.add_argument("--timeout", type=float, default=120, help="seconds per attempt (default 120)")
 
     a = p.parse_args(own)
+    if getattr(a, "restarts", 0) < 0:
+        p.error("--restarts must be 0 or more")
 
     if a.command == "demo":
         task = Task.load(DEMO / "invoice.json")
