@@ -421,3 +421,11 @@ def test_report_files_that_cannot_be_written_are_refused_before_the_sweep(tmp_pa
         captured = capsys.readouterr()
         assert f"cannot write {flag} {target}" in captured.err
         assert "PASS" not in captured.out and "FAIL" not in captured.out
+
+
+def test_a_task_file_in_the_wrong_shape_is_a_plain_message(tmp_path, capsys):
+    for text in ('["not", "a", "task"]', '{"name": "x", "prompt": "y", "expect": ["charge"]}'):
+        bad = tmp_path / "task.json"
+        bad.write_text(text)
+        assert _code(["run", str(bad), "--", *agent("safe")]) == 2
+        assert f"could not read task {bad}" in capsys.readouterr().err

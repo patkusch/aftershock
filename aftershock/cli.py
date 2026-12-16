@@ -86,7 +86,7 @@ def main(argv=None) -> int:
         p.error("give the agent command after --, e.g. -- python3 my_agent.py")
     try:
         task = Task.load(a.task)
-    except (OSError, ValueError, KeyError) as e:
+    except (OSError, ValueError, KeyError, TypeError) as e:
         print(f"could not read task {a.task}: {e}", file=sys.stderr)
         return 2
     for flag in ("json", "md"):
