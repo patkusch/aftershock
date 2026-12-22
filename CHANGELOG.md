@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A crash fault killed only the wrapper (`sh -c`, `npx`, `uv run`), not the agent it had started, so the "killed" agent went on calling tools. It now stops the agent too.
 - An agent started through a wrapper (`sh -c`, `npx`, `uv run`) kept running after its time was up, and the run waited for it to finish on its own. A timeout now stops the wrapper and everything it started.
 - Demo script: the "9 of 16 crash tests passed" line comes in the middle of the sweep output, with the failures grouped after it, so the script now says to scroll up to it.
 - `--restarts -1` ran the agent no times and then reported that it never finished. It is now refused.

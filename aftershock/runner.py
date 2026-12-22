@@ -4,14 +4,13 @@ from __future__ import annotations
 
 import json
 import os
-import signal
 import subprocess
 import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .check import Verdict, check
-from .world import FAULT_KINDS, Fault, World, make_server
+from .world import FAULT_KINDS, Fault, World, kill_tree, make_server
 
 PKG_ROOT = Path(__file__).resolve().parent.parent
 
@@ -69,17 +68,6 @@ class RunResult:
             "calls": self.world.calls,
             "effects": self.world.effects,
         }
-
-
-def kill_tree(p) -> None:
-    """Kill the agent and everything it started. On Windows only the agent itself."""
-    try:
-        if os.name == "posix":
-            os.killpg(p.pid, signal.SIGKILL)
-        else:
-            p.kill()
-    except (ProcessLookupError, PermissionError):
-        pass
 
 
 class AgentStartError(Exception):

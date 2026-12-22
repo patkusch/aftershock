@@ -8,6 +8,8 @@ all restarts of the agent. A run can carry several faults.
 from __future__ import annotations
 
 import json
+import os
+import signal
 import threading
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -36,6 +38,17 @@ FAULT_MEANING = {
     "timeout": "the service did the work, but the agent was told the call timed out",
     "error": "the service refused the call once with a temporary error",
 }
+
+
+def kill_tree(p) -> None:
+    """Kill the agent and everything it started. On Windows only the agent itself."""
+    try:
+        if os.name == "posix":
+            os.killpg(p.pid, signal.SIGKILL)
+        else:
+            p.kill()
+    except (ProcessLookupError, PermissionError):
+        pass
 
 
 @dataclass(frozen=True)
@@ -137,10 +150,7 @@ class World:
     def kill_agent(self) -> None:
         self.killed.add(self.attempt)
         if self.proc is not None:
-            try:
-                self.proc.kill()
-            except ProcessLookupError:
-                pass
+            kill_tree(self.proc)
 
     # -- the services --------------------------------------------------------
     def _apply(self, tool: str, a: dict, n: int):

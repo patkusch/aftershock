@@ -186,6 +186,29 @@ def test_timeout_stops_an_agent_started_through_a_wrapper(tmp_path):
     assert time.monotonic() - started < 8
 
 
+STUBBORN = """
+import json, os, time, urllib.request
+def post(tool, args):
+    req = urllib.request.Request(os.environ["AFTERSHOCK_URL"] + "/tool/" + tool, json.dumps(args).encode(),
+                                 {"Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(req, timeout=5).read()
+    except Exception:
+        pass  # carries on as if nothing happened
+post("charge", {"customer": "cus_42", "amount": 120})
+time.sleep(0.5)
+post("send_email", {"to": "ana@example.com", "subject": "receipt"})
+"""
+
+
+def test_a_crash_stops_an_agent_started_through_a_wrapper(tmp_path):
+    stubborn = tmp_path / "stubborn.py"
+    stubborn.write_text(STUBBORN)
+    r = run(TASK, ["sh", "-c", f"'{sys.executable}' '{stubborn}'; true"], Fault("crash-before", 1),
+            max_restarts=0, timeout=20)
+    assert [c["tool"] for c in r.world.calls if c["attempt"] == 1] == ["charge"]
+
+
 # -- reports and CLI ---------------------------------------------------------
 
 def test_summary_and_markdown_name_the_failures():
