@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- An agent that wrote an amount with the sign after it (`10 €`) or with a currency code (`GBP 10`, `10 USD`) was marked as charging the wrong amount. These now match the plain number.
 - A task whose `prompt` was missing text, or whose `customers` was a list, crashed once the agent was being started. Both are now refused before the run, with a plain message.
 - A task whose expected step had `"match": null` or a list crashed after the agent had already run. It is now refused before the run, with a plain message.
 - In the `--md` table, a `|` in a customer name, address or file path split the row into extra columns. It is now escaped.

@@ -545,3 +545,9 @@ def test_amounts_with_a_currency_sign_or_spaces_match_the_plain_number():
         want = 1000 if "," in got else 10
         assert matches({"tool": "charge", "match": {"amount": want}}, {"tool": "charge", "args": {"amount": got}}), got
     assert not matches({"tool": "charge", "match": {"amount": 10}}, {"tool": "charge", "args": {"amount": "$11"}})
+
+
+def test_amounts_with_the_sign_after_or_a_currency_code_match_the_plain_number():
+    for got in ("10 €", "10€", "10 GBP", "GBP 10", "usd10", "EUR 10.00"):
+        assert matches({"tool": "charge", "match": {"amount": 10}}, {"tool": "charge", "args": {"amount": got}}), got
+    assert not matches({"tool": "charge", "match": {"amount": 10}}, {"tool": "charge", "args": {"amount": "10 GBX"}})

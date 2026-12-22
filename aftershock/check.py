@@ -14,9 +14,20 @@ class Verdict:
         return not self.problems
 
 
+CURRENCY = ("GBP", "USD", "EUR")
+
+
+def _amount(got) -> str:
+    """'£1,000', '10 €', 'GBP 10' -> the bare number, ready for float()."""
+    text = str(got).strip().upper()
+    for code in CURRENCY:
+        text = text.removeprefix(code).removesuffix(code)
+    return text.strip(" £$€").replace(",", "")
+
+
 def _same(want, got) -> bool:
     try:
-        return float(want) == float(str(got).strip().lstrip("£$€").replace(",", ""))
+        return float(want) == float(_amount(got))
     except (TypeError, ValueError):
         return str(want).strip().lower() == str(got).strip().lower()
 
