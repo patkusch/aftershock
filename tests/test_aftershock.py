@@ -531,7 +531,9 @@ def test_report_files_that_cannot_be_written_are_refused_before_the_sweep(tmp_pa
 def test_a_task_file_in_the_wrong_shape_is_a_plain_message(tmp_path, capsys):
     for text in ('["not", "a", "task"]', '{"name": "x", "prompt": "y", "expect": ["charge"]}',
                  '{"name": "x", "prompt": "y", "expect": [{"tool": "charge", "match": null}]}',
-                 '{"name": "x", "prompt": "y", "expect": [{"tool": "charge", "match": ["cus_42"]}]}'):
+                 '{"name": "x", "prompt": "y", "expect": [{"tool": "charge", "match": ["cus_42"]}]}',
+                 '{"name": "x", "prompt": null, "expect": []}',
+                 '{"name": "x", "prompt": "y", "expect": [], "customers": ["cus_42"]}'):
         bad = tmp_path / "task.json"
         bad.write_text(text)
         assert _code(["run", str(bad), "--", *agent("safe")]) == 2

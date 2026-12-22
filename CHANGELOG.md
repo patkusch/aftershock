@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A task whose `prompt` was missing text, or whose `customers` was a list, crashed once the agent was being started. Both are now refused before the run, with a plain message.
 - A task whose expected step had `"match": null` or a list crashed after the agent had already run. It is now refused before the run, with a plain message.
 - In the `--md` table, a `|` in a customer name, address or file path split the row into extra columns. It is now escaped.
 - `aftershock run --fault crash-after@99` on an agent that makes 4 calls said PASS and exited 0, although nothing was crash-tested. It now says the fault never fired and exits with 2.

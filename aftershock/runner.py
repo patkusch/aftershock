@@ -26,6 +26,13 @@ class Task:
     @classmethod
     def load(cls, path: str | Path) -> Task:
         d = json.loads(Path(path).read_text(encoding="utf-8-sig"))   # -sig: skip a byte-order mark
+        if not isinstance(d, dict):
+            raise TypeError("a task file holds one object with name, prompt and expect")
+        for key in ("name", "prompt"):
+            if not isinstance(d[key], str):
+                raise TypeError(f"{key} must be text, got {d[key]!r}")
+        if not isinstance(d.get("customers", {}), dict):
+            raise TypeError('customers must be an object such as {"cus_42": {"email": "ana@example.com"}}')
         for e in d["expect"]:
             if e["tool"] not in ("charge", "send_email", "write_file"):
                 raise ValueError(f"expect entries must be side-effect tools, got {e['tool']!r}")
