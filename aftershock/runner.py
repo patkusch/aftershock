@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import signal
 import subprocess
 import threading
 from dataclasses import dataclass, field
@@ -70,6 +71,17 @@ class RunResult:
         }
 
 
+def kill_tree(p) -> None:
+    """Kill the agent and everything it started. On Windows only the agent itself."""
+    try:
+        if os.name == "posix":
+            os.killpg(p.pid, signal.SIGKILL)
+        else:
+            p.kill()
+    except (ProcessLookupError, PermissionError):
+        pass
+
+
 class AgentStartError(Exception):
     """The agent command could not be started at all, so there is nothing to test."""
 
@@ -97,8 +109,9 @@ def run(task: Task, cmd: list[str], faults=None, *,
         for i in range(1, max_restarts + 2):
             world.attempt = i
             try:
+                # A group of its own, so a kill reaches what a wrapper (sh -c, npx, uv run) started too.
                 p = subprocess.Popen(cmd, env=child_env, stdout=subprocess.PIPE,
-                                     stderr=subprocess.STDOUT, text=True)
+                                     stderr=subprocess.STDOUT, text=True, start_new_session=(os.name == "posix"))
             except OSError as e:
                 raise AgentStartError(f"{cmd[0]}: {e.strerror or e}") from e
             world.proc = p
@@ -106,7 +119,7 @@ def run(task: Task, cmd: list[str], faults=None, *,
                 out, _ = p.communicate(timeout=timeout)
                 rc = p.returncode
             except subprocess.TimeoutExpired:
-                p.kill()
+                kill_tree(p)
                 out, _ = p.communicate()
                 rc = "timeout"
             attempts.append({"attempt": i, "exit": rc, "killed": i in world.killed,

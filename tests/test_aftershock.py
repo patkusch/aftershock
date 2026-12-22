@@ -174,6 +174,18 @@ def test_timeout_is_reported(tmp_path):
     assert r.attempts[0]["exit"] == "timeout" and not r.passed
 
 
+def test_timeout_stops_an_agent_started_through_a_wrapper(tmp_path):
+    # `sh -c`, npx, uv run and the like start the real agent as a child of their own.
+    # Killing only the wrapper left the agent running and the run waiting for it.
+    import time
+    slow = tmp_path / "slow.py"
+    slow.write_text("import time; time.sleep(20)")
+    started = time.monotonic()
+    r = run(TASK, ["sh", "-c", f"'{sys.executable}' '{slow}'; true"], max_restarts=0, timeout=0.5)
+    assert r.attempts[0]["exit"] == "timeout"
+    assert time.monotonic() - started < 8
+
+
 # -- reports and CLI ---------------------------------------------------------
 
 def test_summary_and_markdown_name_the_failures():
