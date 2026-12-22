@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## [0.2.3](https://github.com/patkusch/aftershock/releases/tag/v0.2.3) (2026-12-22)
 
 - An agent that wrote an amount with the sign after it (`10 €`) or with a currency code (`GBP 10`, `10 USD`) was marked as charging the wrong amount. These now match the plain number.
 - A task whose `prompt` was missing text, or whose `customers` was a list, crashed once the agent was being started. Both are now refused before the run, with a plain message.

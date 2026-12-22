@@ -69,7 +69,7 @@ After each crash it restarts the agent (up to 3 times) and checks:
 ## Use it on your own agent
 
 ```bash
-pip install git+https://github.com/patkusch/aftershock@v0.2.2
+pip install git+https://github.com/patkusch/aftershock@v0.2.3
 aftershock sweep my_task.json -- python3 my_agent.py
 ```
 
