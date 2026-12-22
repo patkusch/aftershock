@@ -107,7 +107,7 @@ def markdown(results, title: str) -> str:
             elif r.passed:
                 cells.append("pass")
             else:
-                cells.append("**FAIL** " + "; ".join(p["text"] for p in r.verdict.problems))
+                cells.append("**FAIL** " + "; ".join(p["text"] for p in r.verdict.problems).replace("|", "\\|"))
         rows.append(f"| {i} | {t} | " + " | ".join(cells) + " |")
     singles = [r for r in results[1:] if len(r.faults) == 1]
     failed = sum(not r.passed for r in singles)

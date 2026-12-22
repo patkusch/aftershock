@@ -284,6 +284,20 @@ def test_cli_run_with_a_fault_the_agent_never_reaches_is_not_a_pass(capsys):
     assert "never fired" in err and "made 4 tool calls" in err
 
 
+def test_markdown_table_survives_a_pipe_in_a_name():
+    import re
+
+    from aftershock.check import Verdict
+    from aftershock.runner import RunResult
+    w = World()
+    w.call("charge", {"customer": "a|b", "amount": 5}, None)
+    base = RunResult((), w, [{"exit": 0}], Verdict())
+    bad = RunResult((Fault("crash-after", 1),), w, [{"exit": 0}],
+                    Verdict([{"kind": "duplicate", "text": "did 2 times, should be once: charge a|b 5"}]))
+    row = next(r for r in markdown([base, bad], "t").splitlines() if r.startswith("| 1 |"))
+    assert len(re.split(r"(?<!\\)\|", row)) == len(FAULT_KINDS) + 4
+
+
 def test_cli_sweep_writes_files(tmp_path):
     js, md = tmp_path / "r.json", tmp_path / "r.md"
     code = main(["sweep", str(DEMO / "invoice.json"), "--faults", "timeout",
