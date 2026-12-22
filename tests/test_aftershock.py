@@ -84,6 +84,22 @@ def test_a_list_where_text_belongs_is_refused_not_a_crash():
     assert w.effects == []
 
 
+@pytest.mark.parametrize("length", ["abc", "-1"])
+def test_a_broken_content_length_gets_a_400_answer(length):
+    import socket
+
+    from aftershock.world import make_server
+    server = make_server(World())
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        with socket.create_connection(server.server_address, timeout=3) as c:
+            c.sendall(f"POST /tool/charge HTTP/1.1\r\nHost: x\r\nContent-Length: {length}\r\n\r\n{{}}".encode())
+            assert c.recv(100).startswith(b"HTTP/1.0 400")
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
 def test_find_charges_sees_earlier_charges():
     w = World()
     w.call("charge", {"customer": "c", "amount": 1}, None)

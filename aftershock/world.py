@@ -192,7 +192,12 @@ def make_server(world: World) -> ThreadingHTTPServer:
             self.wfile.write(data)
 
         def _body(self):
-            n = int(self.headers.get("Content-Length") or 0)
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return None
+            if n < 0:
+                return None
             raw = self.rfile.read(n) if n else b"{}"
             try:
                 body = json.loads(raw or b"{}")
