@@ -107,6 +107,22 @@ def test_check_flags_missing_duplicate_unexpected_unfinished():
         "duplicate", "missing", "missing", "unexpected", "unfinished"]
 
 
+def test_two_identical_expected_steps_need_two_actions():
+    # e.g. two months billed at the same price: each expected step needs an action of its own.
+    step = {"tool": "charge", "match": {"customer": "cus_42", "amount": 120}}
+    task = Task(name="t", prompt="p", expect=[step, dict(step)])
+
+    def problems(charges):
+        w = World()
+        for _ in range(charges):
+            w.call("charge", {"customer": "cus_42", "amount": 120}, None)
+        return [p["text"] for p in check(task, w, [{"exit": 0}]).problems]
+
+    assert problems(1) == ["never did: charge cus_42 120"]
+    assert problems(2) == []
+    assert problems(3) == ["did 3 times, should be 2 times: charge cus_42 120"]
+
+
 def test_repeat_ok_allows_rewriting_a_file():
     w = World()
     for _ in range(2):

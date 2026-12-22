@@ -41,15 +41,25 @@ def describe(tool: str, args: dict) -> str:
 def check(task, world, attempts) -> Verdict:
     v = Verdict()
     used: set = set()
-    for exp in task.expect:
-        hits = [e for e in world.effects if matches(exp, e)]
-        used.update(e["id"] for e in hits)
+    # Each expected step claims an action of its own, so two identical steps need two actions.
+    own = {}
+    for i, exp in enumerate(task.expect):
+        hit = next((e for e in world.effects if matches(exp, e) and e["id"] not in used), None)
+        if hit:
+            used.add(hit["id"])
+            own[i] = hit
+    for i, exp in enumerate(task.expect):
         what = describe(exp["tool"], exp.get("match", {}))
-        if not hits:
+        if i not in own:
             v.problems.append({"kind": "missing", "text": f"never did: {what}"})
-        elif len(hits) > 1 and not exp.get("repeat_ok"):
-            v.problems.append({"kind": "duplicate",
-                               "text": f"did {len(hits)} times, should be once: {what}"})
+            continue
+        extra = [e for e in world.effects if matches(exp, e) and e["id"] not in used]
+        used.update(e["id"] for e in extra)
+        if extra and not exp.get("repeat_ok"):
+            wanted = sum(1 for x in task.expect if x["tool"] == exp["tool"] and x.get("match") == exp.get("match"))
+            should = "once" if wanted == 1 else f"{wanted} times"
+            done = sum(1 for e in world.effects if matches(exp, e))
+            v.problems.append({"kind": "duplicate", "text": f"did {done} times, should be {should}: {what}"})
     for e in world.effects:
         if e["id"] not in used:
             v.problems.append({"kind": "unexpected",
