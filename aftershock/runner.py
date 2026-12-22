@@ -29,6 +29,9 @@ class Task:
         for e in d["expect"]:
             if e["tool"] not in ("charge", "send_email", "write_file"):
                 raise ValueError(f"expect entries must be side-effect tools, got {e['tool']!r}")
+            if not isinstance(e.get("match", {}), dict):
+                raise TypeError("an expect entry's match must be an object such as "
+                                 f'{{"customer": "cus_42"}}, got {e["match"]!r}')
         return cls(name=d["name"], prompt=d["prompt"], expect=d["expect"],
                    customers=d.get("customers", {}), id=d.get("id", Path(path).stem))
 
