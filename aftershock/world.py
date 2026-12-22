@@ -131,6 +131,9 @@ class World:
             missing = [k for k in REQUIRED[tool] if args.get(k) in (None, "")]
             if missing:
                 return 400, {"error": f"missing {', '.join(missing)}"}, False
+            not_text = [k for k in REQUIRED[tool] if k != "amount" and not isinstance(args[k], (str, int, float))]
+            if not_text:
+                return 400, {"error": f"{', '.join(not_text)} must be text"}, False
 
             if key and (tool, key) in self._keys:
                 result = self._keys[(tool, key)]

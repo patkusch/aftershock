@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A tool call with a list or object where text belongs (`"customer": ["cus_42"]`) crashed the fake service, and the agent never got an answer, which looked like a crash fault that nobody planned. It now gets a 400 error saying the field must be text.
 - A task that expected the same action twice (two months billed at the same price, say) passed when the agent did it only once, and reported two duplicates when it did it exactly twice. Each expected step now needs an action of its own.
 - A crash fault killed only the wrapper (`sh -c`, `npx`, `uv run`), not the agent it had started, so the "killed" agent went on calling tools. It now stops the agent too.
 - An agent started through a wrapper (`sh -c`, `npx`, `uv run`) kept running after its time was up, and the run waited for it to finish on its own. A timeout now stops the wrapper and everything it started.

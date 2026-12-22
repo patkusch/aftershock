@@ -74,6 +74,16 @@ def test_bad_calls_are_refused_and_not_applied():
     assert not w.effects
 
 
+def test_a_list_where_text_belongs_is_refused_not_a_crash():
+    w = World(customers={"c": {}})
+    for tool, args in (("lookup_customer", {"customer": ["c"]}), ("read_file", {"path": ["a"]}),
+                       ("write_file", {"path": {"a": 1}, "content": "x"})):
+        status, body, kill = w.call(tool, args, None)
+        assert (status, kill) == (400, False), tool
+        assert "must be text" in body["error"]
+    assert w.effects == []
+
+
 def test_find_charges_sees_earlier_charges():
     w = World()
     w.call("charge", {"customer": "c", "amount": 1}, None)
