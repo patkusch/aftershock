@@ -157,6 +157,13 @@ def test_repeat_ok_allows_rewriting_a_file():
     assert "duplicate" not in [p["kind"] for p in v.problems]
 
 
+def test_a_task_file_with_a_byte_order_mark_loads(tmp_path):
+    # Notepad and some Windows editors start a UTF-8 file with a byte-order mark.
+    path = tmp_path / "task.json"
+    path.write_text((DEMO / "invoice.json").read_text(), encoding="utf-8-sig")
+    assert Task.load(path).expect == TASK.expect
+
+
 def test_task_rejects_read_tools_in_expect(tmp_path):
     p = tmp_path / "t.json"
     p.write_text(json.dumps({"name": "x", "prompt": "x", "expect": [{"tool": "find_charges"}]}))

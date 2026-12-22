@@ -25,7 +25,7 @@ class Task:
 
     @classmethod
     def load(cls, path: str | Path) -> Task:
-        d = json.loads(Path(path).read_text())
+        d = json.loads(Path(path).read_text(encoding="utf-8-sig"))   # -sig: skip a byte-order mark
         for e in d["expect"]:
             if e["tool"] not in ("charge", "send_email", "write_file"):
                 raise ValueError(f"expect entries must be side-effect tools, got {e['tool']!r}")

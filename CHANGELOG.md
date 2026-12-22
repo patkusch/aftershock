@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- A task file saved with a byte-order mark (Notepad and some Windows editors add one) could not be read. It now loads.
 - A request with a broken `Content-Length` header got no answer: text such as `abc` crashed the fake service, and `-1` left it waiting. Both now get a 400 error.
 - A tool call with a list or object where text belongs (`"customer": ["cus_42"]`) crashed the fake service, and the agent never got an answer, which looked like a crash fault that nobody planned. It now gets a 400 error saying the field must be text.
 - A task that expected the same action twice (two months billed at the same price, say) passed when the agent did it only once, and reported two duplicates when it did it exactly twice. Each expected step now needs an action of its own.
