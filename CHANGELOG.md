@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `aftershock run --fault crash-after@99` on an agent that makes 4 calls said PASS and exited 0, although nothing was crash-tested. It now says the fault never fired and exits with 2.
 - A task file saved with a byte-order mark (Notepad and some Windows editors add one) could not be read. It now loads.
 - A request with a broken `Content-Length` header got no answer: text such as `abc` crashed the fake service, and `-1` left it waiting. Both now get a 400 error.
 - A tool call with a list or object where text belongs (`"customer": ["cus_42"]`) crashed the fake service, and the agent never got an answer, which looked like a crash fault that nobody planned. It now gets a 400 error saying the field must be text.

@@ -277,6 +277,13 @@ def test_cli_run_exit_codes(capsys):
     assert main(["run", "missing.json", "--", *agent("safe")]) == 2
 
 
+def test_cli_run_with_a_fault_the_agent_never_reaches_is_not_a_pass(capsys):
+    code = main(["run", str(DEMO / "invoice.json"), "--fault", "crash-after@99", "--", *agent("safe")])
+    err = capsys.readouterr().err
+    assert code == 2
+    assert "never fired" in err and "made 4 tool calls" in err
+
+
 def test_cli_sweep_writes_files(tmp_path):
     js, md = tmp_path / "r.json", tmp_path / "r.md"
     code = main(["sweep", str(DEMO / "invoice.json"), "--faults", "timeout",

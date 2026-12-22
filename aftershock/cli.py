@@ -115,6 +115,12 @@ def _run_or_sweep(a, task, cmd, kw) -> int:
         print(line(r))
         for at in r.attempts:
             print(f"  attempt {at['attempt']}: exit {at['exit']}" + (" (we killed it)" if at["killed"] else ""))
+        if r.faults and not r.all_fired:
+            fired = {c["n"] for c in r.fault_calls()}
+            late = ", ".join(str(f) for f in r.faults if f.at not in fired)
+            print(f"{late} never fired: the agent made {len(r.world.calls)} tool calls, so that part was not "
+                  "crash-tested. Pick a call number it reaches.", file=sys.stderr)
+            return 2
         return 0 if r.passed else 1
 
     res = sweep(task, cmd, _kinds(a.faults), double=a.double,
